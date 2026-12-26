@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Askbase Mini App</title>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/miniapp/miniapp.css">
+</head>
+<body>
+  <div id="app">
+    <header class="hd"><div class="who"><span class="avatar" aria-hidden="true"></span><div><b id="name">Assistant</b><small id="hello">Connecting…</small></div></div><span class="chip warn" id="preview" hidden>Preview</span></header>
+    <div class="notice" id="notice" hidden></div>
+    <main id="views">
+      <section id="v-ask" class="view on">
+        <div class="log" id="log" aria-live="polite"></div>
+        <form class="composer" id="composer" autocomplete="off"><label class="sr-only" for="text">Message</label><input id="text" type="text" placeholder="Ask a question…" maxlength="1000" required><button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      </section>
+      <section id="v-kb" class="view"><div class="pad"><h2>Knowledge</h2><form id="kbform" class="row"><input id="kbq" type="search" placeholder="Search policies, guides, FAQs" required><button class="btn primary" type="submit">Search</button></form><div id="kbres" class="stack"></div><h3>Browse</h3><div id="kbdocs" class="chips"></div></div></section>
+      <section id="v-contact" class="view"><div class="pad"><h2>Contact us</h2><p class="muted">Leave your details and a team member will get back to you.</p>
+        <form id="lead" class="stack"><input name="name" type="text" placeholder="Your name" required maxlength="120"><input name="phone" type="tel" placeholder="Phone" maxlength="40"><input name="email" type="email" placeholder="Email" maxlength="320"><textarea name="message" placeholder="How can we help?" maxlength="1000" rows="3"></textarea><button class="btn ember" type="submit">Request a callback</button><p class="err" id="leadMsg" role="alert"></p></form>
+        <hr><button class="btn" id="human" type="button">Chat with a person instead</button><p class="muted" id="humanMsg"></p></div></section>
+    </main>
+    <nav class="tabs" aria-label="Sections"><button data-v="ask" class="on">Ask</button><button data-v="kb">Knowledge</button><button data-v="contact">Contact</button></nav>
+  </div>
+  <script type="module" src="/miniapp/miniapp.js"></script>
+</body>
+</html>

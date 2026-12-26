@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your workspace - Askbase</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/base.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/onboarding.css">
+</head>
+<body>
+  <main class="onb">
+    <aside class="onb-side">
+      <a class="logo" href="/"><img src="/shared/logo.svg" alt="" width="30" height="30"> <span>Askbase</span></a>
+      <h1 class="serif">Three minutes to a cited answer.</h1>
+      <ol class="steps">
+        <li class="on"><b>1</b> Your workspace</li><li><b>2</b> Your knowledge</li><li><b>3</b> Go live</li>
+      </ol>
+      <p class="fine">Nothing is sent to a third party. Without provider keys the assistant runs in offline demo mode.</p>
+    </aside>
+    <section class="onb-form">
+      <form id="form" novalidate>
+        <div class="stepbox" data-step="1">
+          <h2>Create your workspace</h2>
+          <label class="field"><span>Company name</span><input name="company" type="text" required maxlength="80" autocomplete="organization"></label>
+          <label class="field"><span>Workspace address</span><input name="slug" type="text" required minlength="3" maxlength="40" pattern="[a-z0-9][a-z0-9-]{1,38}[a-z0-9]"><small>Lowercase letters, digits and dashes.</small></label>
+          <label class="field"><span>Your name</span><input name="ownerName" type="text" required maxlength="80" autocomplete="name"></label>
+          <label class="field"><span>Work email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label class="field"><span>Password</span><input name="password" type="password" required minlength="10" autocomplete="new-password"><small>At least 10 characters.</small></label>
+          <button class="btn primary" type="button" data-next>Continue</button>
+        </div>
+        <div class="stepbox" data-step="2" hidden>
+          <h2>Start with some knowledge</h2>
+          <label class="choice"><input type="radio" name="sampleData" value="true" checked><span><b>Load the sample knowledge base</b><small>Ten documents of a fictional outdoor shop, in five formats, including staff-only and admin-only ones. Best for exploring.</small></span></label>
+          <label class="choice"><input type="radio" name="sampleData" value="false"><span><b>Start empty</b><small>Upload your own PDF, DOCX, Markdown, HTML, CSV or text files from the console.</small></span></label>
+          <div class="row"><button class="btn ghost" type="button" data-back>Back</button><button class="btn ember" type="submit">Create workspace</button></div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+      <div class="stepbox" id="done" hidden>
+        <h2>You are in.</h2>
+        <p>Your workspace is ready. Next: add or review documents, then paste the widget snippet from the Channels page into your website.</p>
+        <a class="btn primary" href="/app/#/channels">Go to the console</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/onboarding.js"></script>
+</body>
+</html>

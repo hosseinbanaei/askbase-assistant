@@ -1,0 +1,257 @@
+{
+  "name": "Askbase - lead intake",
+  "nodes": [
+    {
+      "id": "w",
+      "name": "Askbase webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "askbase-lead",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "webhookId": "askbase-lead"
+    },
+    {
+      "id": "v",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst req = $input.first().json;\nconst secret = $env.ASKBASE_SHARED_SECRET;\nconst ts = req.headers['x-askbase-timestamp'];\nconst body = $input.first().binary?.data ? Buffer.from($input.first().binary.data.data, 'base64').toString('utf8') : JSON.stringify(req.body);\nconst sig = crypto.createHmac('sha256', secret).update(ts + '.' + body).digest('hex');\nif (!secret || sig !== req.headers['x-askbase-signature'] || Math.abs(Date.now()/1000 - Number(ts)) > 300) {\n  throw new Error('Invalid Askbase signature');\n}\nreturn [{ json: req.body }];"
+      }
+    },
+    {
+      "id": "c",
+      "name": "Create CRM contact (configure)",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2,
+      "position": [
+        480,
+        -120
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{$json.data.email}}",
+        "additionalFields": {
+          "firstName": "={{$json.data.name}}",
+          "companyName": "={{$json.data.company}}"
+        }
+      },
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "CONFIGURE",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "s",
+      "name": "Append Google Sheets row (configure)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        480,
+        60
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "CONFIGURE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Received": "={{$json.data.createdAt}}",
+            "Name": "={{$json.data.name}}",
+            "Email": "={{$json.data.email}}",
+            "Phone": "={{$json.data.phone}}",
+            "Source": "={{$json.data.source}}"
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CONFIGURE",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "n",
+      "name": "Notify team (configure)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [
+        720,
+        -120
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "channel": "CONFIGURE",
+        "text": "=New lead: {{$json.data.name}} ({{$json.data.email}}) via {{$json.data.source}}"
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "CONFIGURE",
+          "name": "Slack"
+        }
+      }
+    },
+    {
+      "id": "wt",
+      "name": "Wait for follow-up",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        240
+      ],
+      "parameters": {
+        "amount": "={{$json.data.followupHours}}",
+        "unit": "hours"
+      }
+    },
+    {
+      "id": "f",
+      "name": "Follow-up reminder (configure)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        240
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "channel": "CONFIGURE",
+        "text": "=Follow up with {{$('Verify signature').item.json.data.name}}: has anyone replied?"
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "CONFIGURE",
+          "name": "Slack"
+        }
+      }
+    },
+    {
+      "id": "r",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        60
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"ok\":true}"
+      }
+    }
+  ],
+  "connections": {
+    "Askbase webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Create CRM contact (configure)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create CRM contact (configure)": {
+      "main": [
+        [
+          {
+            "node": "Append Google Sheets row (configure)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Google Sheets row (configure)": {
+      "main": [
+        [
+          {
+            "node": "Notify team (configure)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify team (configure)": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond OK": {
+      "main": [
+        [
+          {
+            "node": "Wait for follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for follow-up": {
+      "main": [
+        [
+          {
+            "node": "Follow-up reminder (configure)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "CONFIGURE_ERROR_WORKFLOW_ID"
+  },
+  "active": false
+}

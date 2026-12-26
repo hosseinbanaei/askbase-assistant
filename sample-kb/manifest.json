@@ -1,0 +1,12 @@
+{
+  "returns-and-refunds.md": { "title": "Returns and Refunds", "access": "public" },
+  "shipping-policy.md": { "title": "Shipping Policy", "access": "public" },
+  "warranty-and-repairs.docx": { "title": "Warranty and Repairs", "access": "public" },
+  "tent-buying-guide.pdf": { "title": "Tent Buying Guide", "access": "public" },
+  "product-care.txt": { "title": "Product Care Guide", "access": "public" },
+  "store-info.html": { "title": "Store and Support Information", "access": "public" },
+  "sizing-chart.csv": { "title": "Jacket Sizing Chart", "access": "public" },
+  "spring-sale-newsletter.txt": { "title": "Spring Sale Newsletter", "access": "public" },
+  "staff-escalation-playbook.md": { "title": "Support Escalation Playbook", "access": "staff" },
+  "pricing-and-margins.md": { "title": "Pricing and Margins", "access": "private" }
+}

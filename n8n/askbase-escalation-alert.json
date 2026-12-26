@@ -1,0 +1,88 @@
+{
+  "name": "Askbase - escalation alert",
+  "nodes": [
+    {
+      "id": "w",
+      "name": "Askbase webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "askbase-escalation",
+        "responseMode": "lastNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "webhookId": "askbase-escalation"
+    },
+    {
+      "id": "v",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst req = $input.first().json;\nconst secret = $env.ASKBASE_SHARED_SECRET;\nconst ts = req.headers['x-askbase-timestamp'];\nconst body = $input.first().binary?.data ? Buffer.from($input.first().binary.data.data, 'base64').toString('utf8') : JSON.stringify(req.body);\nconst sig = crypto.createHmac('sha256', secret).update(ts + '.' + body).digest('hex');\nif (!secret || sig !== req.headers['x-askbase-signature'] || Math.abs(Date.now()/1000 - Number(ts)) > 300) {\n  throw new Error('Invalid Askbase signature');\n}\nreturn [{ json: req.body }];"
+      }
+    },
+    {
+      "id": "n",
+      "name": "Alert on-call (configure)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "channel": "CONFIGURE",
+        "text": "=Escalation ({{$json.data.channel}}): {{$json.data.reason}}. Open the Askbase console, Escalations."
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "CONFIGURE",
+          "name": "Slack"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Askbase webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Alert on-call (configure)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "CONFIGURE_ERROR_WORKFLOW_ID"
+  },
+  "active": false
+}

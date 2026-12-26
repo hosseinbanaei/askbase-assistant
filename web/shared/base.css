@@ -1,0 +1,76 @@
+/* Askbase design system: warm paper, ink and one ember accent. Every claim wears a numbered source chip. */
+:root {
+  --paper: #f6f2ea; --paper-2: #efe9dd; --surface: #fffdf8; --ink: #14161c; --ink-2: #3b3f49; --muted: #646978;
+  --line: #e0d9ca; --line-strong: #cdc4b0; --ember: #ff6b3d; --ember-ink: #b53c0b; --ember-soft: #ffe7dd;
+  --tide: #1f6f6b; --tide-soft: #dcefec; --amber-soft: #fff1c9; --amber-ink: #8a5a00; --rose-soft: #fde1e1; --rose-ink: #a4262c;
+  --night: #14161c; --night-2: #1d2029; --night-line: #2c303b;
+  --radius: 14px; --radius-sm: 9px; --shadow: 0 1px 2px rgba(20,22,28,.06), 0 8px 24px -12px rgba(20,22,28,.18);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.serif { font-family: var(--serif); }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong); background: var(--surface); padding: 9px 15px; border-radius: 999px; cursor: pointer; font-weight: 550; font-size: 14px; text-decoration: none; transition: transform .12s, background .12s, border-color .12s; white-space: nowrap; }
+.btn:hover { border-color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn.primary:hover { background: #000; }
+.btn.ember { background: var(--ember); border-color: var(--ember); color: #1a0a04; }
+.btn.ember:hover { background: #ff8059; }
+.btn.danger { color: var(--rose-ink); border-color: #e9bcbc; }
+.btn.small { padding: 5px 11px; font-size: 13px; }
+.btn.ghost { background: transparent; border-color: transparent; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.field { display: grid; gap: 5px; margin-bottom: 14px; }
+.field > span, label.lbl { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.field small { color: var(--muted); font-size: 12.5px; }
+input[type=text], input[type=email], input[type=password], input[type=search], input[type=number], input[type=tel], select, textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius-sm); min-height: 40px;
+}
+textarea { resize: vertical; min-height: 80px; }
+input[type=color] { width: 44px; height: 40px; padding: 2px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--paper-2); color: var(--ink-2); white-space: nowrap; }
+.chip.ok { background: var(--tide-soft); color: var(--tide); }
+.chip.warn { background: var(--amber-soft); color: var(--amber-ink); }
+.chip.bad { background: var(--rose-soft); color: var(--rose-ink); }
+.chip.ember { background: var(--ember-soft); color: var(--ember-ink); }
+.chip.dark { background: var(--ink); color: var(--paper); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+
+/* Signature element: a numbered source chip. Every grounded claim ends in one. */
+.cite { display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 5px; margin: 0 2px; border-radius: 6px; background: var(--ember-soft); color: var(--ember-ink); font: 700 11px/1 var(--mono); vertical-align: 1px; cursor: pointer; border: 1px solid #ffc9b6; }
+.cite:hover, .cite.on { background: var(--ember); color: #1a0a04; border-color: var(--ember); }
+.sources { display: grid; gap: 6px; margin-top: 10px; }
+.source { display: grid; grid-template-columns: auto 1fr; gap: 9px; padding: 8px 10px; border: 1px solid var(--line); border-left: 3px solid var(--ember); border-radius: 8px; background: var(--surface); font-size: 13px; }
+.source .cite { margin: 0; cursor: default; }
+.source b { font-weight: 600; }
+.source .where { color: var(--muted); font-size: 12px; }
+.source q { display: block; color: var(--ink-2); quotes: none; margin-top: 3px; font-size: 12.5px; }
+.source.hot { background: #fff4ee; }
+
+.bubble { max-width: 88%; padding: 10px 13px; border-radius: 16px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bubble.user { margin-left: auto; background: var(--ink); color: var(--paper); border-bottom-right-radius: 5px; }
+.bubble.assistant { background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+.bubble.operator { background: var(--tide-soft); border: 1px solid #b9dbd6; border-bottom-left-radius: 5px; }
+.bubble.system { background: transparent; color: var(--muted); font-size: 13px; text-align: center; max-width: 100%; margin: 0 auto; }
+.bubble.unsure { border-style: dashed; background: #fffaf0; }
+.typing i { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--muted); animation: bob 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes bob { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

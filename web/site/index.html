@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Askbase - answers your customers can check</title>
+  <meta name="description" content="Askbase turns your documents into an assistant for your website and Telegram that cites its sources, admits when it does not know, and hands over to your team.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Askbase - answers your customers can check">
+  <meta property="og:description" content="An assistant for your website and Telegram that answers from your documents and cites its sources.">
+  <meta property="og:url" content="https://askbase.banaei.dev/">
+  <meta property="og:image" content="https://askbase.banaei.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/"><img src="/shared/logo.svg" alt="" width="30" height="30"> <span>Askbase</span></a>
+    <nav aria-label="Primary">
+      <a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#channels">Channels</a><a href="#automation">Automation</a><a href="#trust">Security</a>
+    </nav>
+    <div class="nav-cta"><a class="btn small" href="/app/">Sign in</a><a class="btn small primary" href="/onboarding.html">Create workspace</a></div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Knowledge assistant for customer-facing teams</p>
+        <h1 class="serif">Answers your customers can <em>check</em>.</h1>
+        <p class="lede">Askbase reads your policies, manuals and price lists, then answers on your website and in Telegram. Every claim carries a numbered source. When the documents do not say, it says so and brings in a person.</p>
+        <div class="hero-actions">
+          <a class="btn ember" href="#demo">Try the live demo</a>
+          <button class="btn" id="enterDemo" type="button" hidden>Open the demo workspace</button>
+          <a class="btn ghost" href="/demo/">See it on a shop website →</a>
+        </div>
+        <p class="fine">No API key needed. The demo runs on sample documents of a fictional outdoor shop.</p>
+      </div>
+      <figure class="specimen" aria-label="Example of a grounded answer">
+        <div class="q"><span>Customer</span>Can I return a personalised sleeping bag?</div>
+        <div class="a">
+          <span>Askbase</span>
+          <p>Custom-sized or personalised items cannot be returned, including made-to-measure sleeping bags.<button class="cite" tabindex="-1">1</button> Gear that is defective is the exception: return shipping is then free.<button class="cite" tabindex="-1">2</button></p>
+          <div class="src"><span class="cite">1</span><div><b>Returns and Refunds</b><small>Items that cannot be returned</small></div></div>
+          <div class="src"><span class="cite">2</span><div><b>Returns and Refunds</b><small>Return shipping costs</small></div></div>
+        </div>
+        <div class="q ghost"><span>Customer</span>Do you ship to Mars?</div>
+        <div class="a unsure"><span>Askbase</span><p>I couldn't find this in our documents, so I'd rather not guess. I can pass your question to a team member.</p></div>
+      </figure>
+    </section>
+
+    <section class="principles" aria-label="Principles">
+      <div><b>01</b><h3>Cite or stay silent</h3><p>Answers are built only from retrieved passages. Citations are rebuilt by the server from the real document, so a model cannot invent one.</p></div>
+      <div><b>02</b><h3>Admit the gap</h3><p>If retrieval finds nothing solid, no model is even called. The visitor gets an honest "I don't know" and a way to reach a human.</p></div>
+      <div><b>03</b><h3>Right people, right documents</h3><p>Every document is public, staff-only or admin-only. The filter runs before search, so restricted text never reaches a prompt.</p></div>
+    </section>
+
+    <section id="how" class="how">
+      <h2 class="serif">From a folder of documents to a cited answer</h2>
+      <ol class="pipeline">
+        <li><span class="n">1</span><h3>Upload</h3><p>PDF, DOCX, Markdown, HTML, CSV and text. Type, size and signature are validated; files are never executed.</p></li>
+        <li><span class="n">2</span><h3>Parse and chunk</h3><p>Headings and page numbers are kept as metadata, so a citation can say "Warranty, Repair turnaround" or "page 2".</p></li>
+        <li><span class="n">3</span><h3>Index</h3><p>Vector and keyword indexes, per workspace. Updates swap atomically; a bad file never breaks the live version.</p></li>
+        <li><span class="n">4</span><h3>Retrieve and answer</h3><p>Hybrid ranking, a relevance gate, injection-safe prompt, then validated citations. Any provider, with fallback.</p></li>
+      </ol>
+    </section>
+
+    <section id="demo" class="demo">
+      <div class="demo-copy">
+        <p class="eyebrow">Live demo</p>
+        <h2 class="serif">Ask the Fjordline assistant</h2>
+        <p>This is the real widget running on a seeded knowledge base: ten documents in five formats, including a staff-only playbook and a confidential pricing sheet the public assistant cannot see.</p>
+        <p class="try">Try these:</p>
+        <ul class="tries">
+          <li>How long is the warranty on tents?</li>
+          <li>How heavy is the Fjord 2 tent?</li>
+          <li>Do you ship to Mars?</li>
+          <li>What is the supplier cost of the Fjord 2?</li>
+          <li>I want to talk to a real person</li>
+        </ul>
+        <p class="fine" id="demoNote"></p>
+      </div>
+      <div class="browser" aria-label="Live chat demo">
+        <div class="bar"><i></i><i></i><i></i><span>fjordline.example</span></div>
+        <div class="frame-host" id="frameHost"><p class="muted">Loading the demo…</p></div>
+      </div>
+    </section>
+
+    <section id="channels" class="channels">
+      <h2 class="serif">One knowledge base, three front doors</h2>
+      <div class="cards3">
+        <article class="card"><h3>Website widget</h3><p>One script tag. Your colors, your welcome message, streaming answers, source cards, thumbs, lead capture and a "talk to a person" button. Runs in an isolated frame.</p><pre class="snippet" tabindex="0">&lt;script src="https://ask.example.com/widget.js"
+        data-key="pk_…" async&gt;&lt;/script&gt;</pre></article>
+        <article class="card"><h3>Telegram bot</h3><p>Natural conversation with sources listed under each answer, feedback buttons, <span class="mono">/human</span> escalation and a lead flow. Employees can link their account to unlock staff documents.</p>
+          <div class="phone"><div class="tg u">How much is express shipping?</div><div class="tg b">Express shipping costs 14.90 EUR and takes 1 to 2 business days. [1]<br><br><small>Sources:<br>[1] Shipping Policy &gt; Delivery options</small><div class="kb"><span>👍</span><span>👎</span></div></div></div></article>
+        <article class="card"><h3>Telegram Mini App</h3><p>A full-screen app inside Telegram: chat, searchable knowledge, a callback request form and a human handoff. Sign-in uses Telegram's signed launch data, validated on the server.</p>
+          <div class="phone mini"><div class="mini-top">Fjordline</div><div class="mini-tabs"><b>Ask</b><span>Knowledge</span><span>Contact</span></div><div class="tg b">Tents carry a 5 year warranty. [1]</div></div></article>
+      </div>
+    </section>
+
+    <section id="automation" class="auto">
+      <div>
+        <p class="eyebrow">Automation with n8n</p>
+        <h2 class="serif">Leads and escalations go where your team works</h2>
+        <p>Every lead and every escalation becomes a signed event. Import the included n8n workflows to create CRM contacts, append Google Sheets rows, ping your team and schedule follow-ups. Failed runs are retried with backoff and shown in the console.</p>
+        <p class="honest"><b>No pretending.</b> If n8n is not connected, events are stored locally and labelled "recorded locally, not synced". The console never claims a CRM or sheet was updated when it was not.</p>
+      </div>
+      <div class="flow" role="img" aria-label="Lead flows from Askbase to n8n, then to CRM, Google Sheets and a team notification">
+        <div class="node a">Askbase<small>lead.created</small></div>
+        <div class="wire"></div>
+        <div class="node n">n8n<small>signed webhook</small></div>
+        <div class="fan"><div class="node s">CRM contact</div><div class="node s">Google Sheet row</div><div class="node s">Team notification</div><div class="node s warn">Error workflow → retry</div></div>
+      </div>
+    </section>
+
+    <section id="trust" class="trust">
+      <h2 class="serif">Built to be trusted with your documents</h2>
+      <ul class="grid">
+        <li><h3>Tenant isolation</h3><p>Every query is scoped to the workspace before ranking. Tests prove another workspace cannot read or touch your data.</p></li>
+        <li><h3>Prompt-injection defenses</h3><p>Uploaded text is untrusted data. Instruction-like passages are flagged and withheld, prompt delimiters are neutralized, and unknown links are stripped.</p></li>
+        <li><h3>Secrets stay server-side</h3><p>Provider keys, the bot token and the n8n secret live in environment variables and are never sent to a browser.</p></li>
+        <li><h3>Verified Telegram identity</h3><p>Mini App sessions require valid, fresh, HMAC-signed launch data. The webhook requires Telegram's secret header.</p></li>
+        <li><h3>Rate limits and validation</h3><p>Limits on sign-in, messages, leads and uploads. Strict input validation, size caps and content checks everywhere.</p></li>
+        <li><h3>Audit trail and erasure</h3><p>Sensitive actions are logged. Erase a person's leads, conversations and local copies in one step.</p></li>
+      </ul>
+    </section>
+
+    <section class="console" aria-label="Admin console preview">
+      <div class="console-copy">
+        <p class="eyebrow">Admin console</p>
+        <h2 class="serif">See what customers ask, and what you could not answer</h2>
+        <p>Indexing status and failures, conversations with their sources, leads, an escalation queue, token usage, channel and integration settings, team roles, and a "knowledge gaps" list that tells you which document to write next.</p>
+        <a class="btn primary" href="/app/" id="consoleLink">Open the console</a>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="side"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="main"><div class="kpis"><b>86%<small>grounded</small></b><b>412<small>questions</small></b><b>23<small>leads</small></b><b>2<small>waiting</small></b></div>
+          <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:88%"></i><i style="height:76%"></i></div>
+          <div class="gap">Unanswered: "Do you have a loyalty program?" <span class="chip warn">3×</span></div></div>
+      </div>
+    </section>
+
+    <section class="final">
+      <h2 class="serif">Put your documents to work this afternoon.</h2>
+      <p>Create a workspace, load the sample knowledge base or your own files, and paste one script tag.</p>
+      <div class="hero-actions"><a class="btn ember" href="/onboarding.html">Create a workspace</a><a class="btn" href="/demo/">View the demo storefront</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="logo"><img src="/shared/logo.svg" alt="" width="26" height="26"> <span>Askbase</span></div>
+    <p>A prototype AI knowledge assistant. Demo content describes a fictional business.</p>
+  </footer>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

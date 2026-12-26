@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat</title>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/widget/frame.css">
+</head>
+<body>
+  <div id="app" class="chat">
+    <header class="top">
+      <div class="who"><span class="avatar" aria-hidden="true"></span><div><b id="title">Chat</b><small id="sub">Answers from our documents</small></div></div>
+      <div class="actions">
+        <button class="icon" id="menu" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button>
+        <button class="icon" id="close" aria-label="Close chat">✕</button>
+      </div>
+      <div class="menu" id="menuList" hidden>
+        <button data-act="human">Talk to a person</button>
+        <button data-act="lead">Leave my details</button>
+        <button data-act="reset">Start a new chat</button>
+      </div>
+    </header>
+    <div id="demo" class="demo" hidden>Demo mode: answers are assembled from your documents by a built-in extractive adapter, not a language model.</div>
+    <main id="log" class="log" aria-live="polite"></main>
+    <form id="lead" class="leadform" hidden>
+      <b>Leave your details</b>
+      <p class="muted">A team member will contact you.</p>
+      <input name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="120">
+      <input name="email" type="email" placeholder="Email" autocomplete="email" maxlength="320">
+      <input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel" maxlength="40">
+      <textarea name="message" placeholder="How can we help? (optional)" maxlength="1000" rows="2"></textarea>
+      <div class="row"><button class="btn primary" type="submit">Send</button><button class="btn ghost" type="button" id="leadCancel">Cancel</button></div>
+      <p class="err" id="leadErr" role="alert"></p>
+    </form>
+    <form id="composer" class="composer" autocomplete="off">
+      <label class="sr-only" for="text">Your message</label>
+      <input id="text" type="text" placeholder="Ask a question…" maxlength="1000" required>
+      <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <footer class="foot">Powered by <a href="/" target="_blank" rel="noopener">Askbase</a> · every answer shows its sources</footer>
+  </div>
+  <script type="module" src="/widget/frame.js"></script>
+</body>
+</html>
